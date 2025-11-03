@@ -1,0 +1,23 @@
+<div class="cart-root">
+  <button type="button" class="icon-btn cart-btn" (click)="toggle()" aria-haspopup="true"
+          [attr.aria-expanded]="open()">
+    Cart
+    <span class="badge" *ngIf="(total$ | async)! > 0">{{ total$ | async }}</span>
+  </button>
+
+  <div class="menu" *ngIf="open()" role="dialog" aria-label="Selected services">
+    <div class="menu-header">
+      <strong>Selected Services</strong>
+      <span class="muted" *ngIf="(items$ | async)?.length === 0">None yet</span>
+    </div>
+
+    <div class="divider" *ngIf="(items$ | async)?.length"></div>
+
+    <ul class="list" *ngIf="(items$ | async)?.length">
+      <li class="row" *ngFor="let it of (items$ | async)!">
+        <span class="title">{{ it.title }}</span>
+        <span class="qty">× {{ it.qty }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

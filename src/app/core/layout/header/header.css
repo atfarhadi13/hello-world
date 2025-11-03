@@ -1,0 +1,64 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  background: #ffffffcc;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e6e9f0;
+  z-index: 10;
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* logo | centered menu | actions */
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-item,
+  .login {
+    text-decoration: none;
+    color: #121212;
+    font-weight: 500;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    transition: background .2s ease;
+  }
+  .nav-item:hover, .login:hover { background: #eef2f8; }
+  .nav-item:focus-visible, .login:focus-visible { outline: 2px solid #90b4ff; outline-offset: 2px; }
+  .login { border: 1px solid #d9dee8; }
+
+  .actions {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .icon-btn {
+    border: 1px solid #d9dee8;
+    background: #ffffff;
+    padding: .4rem .5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 0;
+    transition: background .2s ease, transform .02s ease;
+  }
+  .icon-btn:hover { background: #eef2f8; }
+  .icon-btn:active { transform: translateY(1px); }
+  .icon-btn:focus-visible { outline: 2px solid #90b4ff; outline-offset: 2px; }
+}

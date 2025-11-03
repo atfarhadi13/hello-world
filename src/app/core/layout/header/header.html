@@ -1,0 +1,36 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" aria-label="Company home">
+      <img src="assets/logo-images/favicon.ico" alt="Company logo">
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a routerLink="/" class="nav-item">Home</a>
+      <a href="#" class="nav-item">Services</a>
+      <a href="#" class="nav-item">Pricing</a>
+      <a href="#" class="nav-item">Contact</a>
+    </nav>
+
+    <div class="actions">
+    <a class="login" routerLink="/login">Login</a>
+    
+    <app-cart-dropdown></app-cart-dropdown>
+
+      <button
+        type="button"
+        class="icon-btn theme-toggle"
+        (click)="toggleTheme()"
+        [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        title="Toggle theme"
+      >
+
+        <svg *ngIf="theme() === 'light'" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zm10.48 0l1.8-1.79 1.41 1.41-1.79 1.8-1.42-1.42zM12 4V1h-0v3h0zm0 19v-3h0v3h0zM4 12H1v0h3v0zm19 0h-3v0h3v0zM6.76 19.16l-1.42 1.42-1.79-1.8 1.41-1.41 1.8 1.79zm12.69-1.79l1.41 1.41-1.79 1.8-1.42-1.42 1.8-1.79zM12 7a5 5 0 100 10 5 5 0 000-10z"/>
+        </svg>
+        <svg *ngIf="theme() === 'dark'" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.742 13.045A8.5 8.5 0 1110.955 3.258 7 7 0 0020.742 13.045z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

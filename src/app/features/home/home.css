@@ -1,0 +1,21 @@
+.hero {
+  max-width: 1000px;
+  margin: 2.5rem auto 1.5rem;
+  padding: 0 1rem;
+  text-align: center;
+
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 2.5vw + 1rem, 2.4rem); }
+  p  { margin: 0; color: #4b5563; }
+}
+
+.cards {
+  max-width: 1200px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  @media (max-width: 992px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}

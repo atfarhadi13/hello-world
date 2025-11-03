@@ -1,0 +1,14 @@
+<section class="hero">
+  <h1>Welcome to Our Services</h1>
+  <p>High-quality, on-time, and tailored for you.</p>
+</section>
+
+<section class="cards">
+  <app-service-card
+    *ngFor="let s of services"
+    [id]="s.id"
+    [title]="s.title"
+    [description]="s.description"
+    [imageSrc]="s.imageSrc">
+  </app-service-card>
+</section>

@@ -1,0 +1,60 @@
+<div class="auth-page">
+  <div class="card">
+    <h1>Login</h1>
+    <p class="subtitle">Welcome back! Please enter your details.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <label class="field">
+        <span class="label">Email</span>
+        <input
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.invalid]="form.get('email')?.touched && form.get('email')?.invalid"
+        />
+        <small class="error" *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['required']">
+          Email is required.
+        </small>
+        <small class="error" *ngIf="form.get('email')?.touched && form.get('email')?.errors?.['email']">
+          Enter a valid email.
+        </small>
+      </label>
+
+      <label class="field">
+        <span class="label">Password</span>
+        <input
+          type="password"
+          autocomplete="current-password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.invalid]="form.get('password')?.touched && form.get('password')?.invalid"
+        />
+        <small class="error" *ngIf="form.get('password')?.touched && form.get('password')?.errors?.['required']">
+          Password is required.
+        </small>
+        <small class="error" *ngIf="form.get('password')?.touched && form.get('password')?.errors?.['minlength']">
+          Minimum 6 characters.
+        </small>
+      </label>
+
+      <div class="row between">
+        <label class="remember">
+          <input type="checkbox" formControlName="remember" />
+          <span>Remember me</span>
+        </label>
+
+        <button type="button" class="link" (click)="onForgotPassword()">
+          Forgot password?
+        </button>
+      </div>
+
+      <div class="server-error" *ngIf="serverError()">{{ serverError() }}</div>
+
+      <button class="btn" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+  </div>
+</div>
